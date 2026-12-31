@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學生個別實習計畫書</title>
+<style>
+html, body { margin: 0; height: 100%; background: #f3f2ee; }
+iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<iframe id="app" title="學生個別實習計畫書" allow="clipboard-write"></iframe>
+<script>
+// ↓↓↓ 把這一行引號裡的網址，換成你的 Apps Script「網頁應用程式」網址（/exec 結尾）↓↓↓
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbxH-Rn2bNeWPHLpaxXhvUDLgpBiqNu6-uALVnYXAKlVTUkhZr_rtRyHFvhOZf7DSU0Y6A/exec';
+
+// 把網址後面的參數（修改連結 ?e=、簽名連結 ?s=、後台 ?admin=1）轉給系統
+var p = new URLSearchParams(location.search), q = new URLSearchParams();
+['e', 's', 'admin'].forEach(function (k) { if (p.has(k)) q.set(k, p.get(k)); });
+var qs = q.toString();
+document.getElementById('app').src = GAS_URL + (qs ? '?' + qs : '');
+</script>
+</body>
+</html>
